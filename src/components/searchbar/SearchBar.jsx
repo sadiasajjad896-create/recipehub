@@ -1,14 +1,17 @@
 import { useState } from "react";
 import "./SearchBar.css";
+import { useNavigate } from "react-router-dom";
 
 function SearchBar({ onSearch }) {
   const [query, setQuery] = useState("");
+  const navigate = useNavigate();
 
   const handleSearch = () => {
-    if (query.trim() !== "") {
-      onSearch(query);
-    }
-  };
+  if (!query.trim()) return;
+
+  navigate(`/search?query=${encodeURIComponent(query)}`);
+};
+
 
   return (
     <section className="search-section">
@@ -39,13 +42,7 @@ function SearchBar({ onSearch }) {
           </button>
         </div>
 
-        <div className="popular-tags">
-          <span onClick={() => onSearch("Chicken")}>🔥 Chicken</span>
-          <span onClick={() => onSearch("Pizza")}>🍕 Pizza</span>
-          <span onClick={() => onSearch("Salad")}>🥗 Salad</span>
-          <span onClick={() => onSearch("Dessert")}>🍰 Dessert</span>
-          <span onClick={() => onSearch("Pasta")}>🍜 Pasta</span>
-        </div>
+        
 
       </div>
     </section>

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Routes, Route } from "react-router-dom";
 
 import Navbar from "./components/navbar/Navbar";
@@ -8,35 +8,31 @@ import Categories from "./components/categories/Categories";
 import RecipeGrid from "./components/recipegrid/RecipeGrid";
 import Features from "./components/features/Features";
 import Footer from "./components/footer/Footer";
+import ChatBot from "./components/chatbot/chatbot";
 
 import RecipeDetails from "./pages/RecipeDetails";
+import SearchResults from "./pages/SearchResults";
 
-import { searchRecipes } from "./services/recipeService";
+import { getFeaturedRecipes } from "./services/recipeService";
 
 function App() {
-  const [recipes, setRecipes] = useState([]);
+  const [featuredRecipes, setFeaturedRecipes] = useState([]);
 
-  const handleSearch = async (query) => {
-    try {
-      const data = await searchRecipes(query);
+  useEffect(() => {
+    const loadFeaturedRecipes = async () => {
+      try {
+        const data = await getFeaturedRecipes();
 
-      if (data) {
-  setRecipes(data);
-} else {
-  setRecipes([]);
-}
+        if (data) {
+          setFeaturedRecipes(data);
+        }
+      } catch (error) {
+        console.error(error);
+      }
+    };
 
-setTimeout(() => {
-  document
-    .getElementById("recipes")
-    ?.scrollIntoView({
-      behavior: "smooth",
-    });
-}, 100);
-    } catch (error) {
-      console.error(error);
-    }
-  };
+    loadFeaturedRecipes();
+  }, []);
 
   return (
     <Routes>
@@ -46,13 +42,23 @@ setTimeout(() => {
           <>
             <Navbar />
             <Hero />
-            <SearchBar onSearch={handleSearch} />
-            <Categories onCategoryClick={handleSearch} />
-            <RecipeGrid recipes={recipes} />
-            <Features />
+            <SearchBar />
+            <Categories />
+            
+            <RecipeGrid
+            recipes={featuredRecipes}
+            title="Featured Recipes"
+            />
+           <Features />
             <Footer />
+            <ChatBot />
           </>
         }
+      />
+
+      <Route
+        path="/search"
+        element={<SearchResults />}
       />
 
       <Route

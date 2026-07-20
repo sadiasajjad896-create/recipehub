@@ -1,4 +1,5 @@
 import "./Categories.css";
+import { useNavigate } from "react-router-dom";
 
 const categories = [
   {
@@ -43,7 +44,9 @@ const categories = [
   },
 ];
 
-function Categories({ onCategoryClick }) {
+function Categories() {
+  const navigate = useNavigate();
+
   return (
     <section className="categories" id="categories">
       <h2>Browse Categories</h2>
@@ -53,7 +56,9 @@ function Categories({ onCategoryClick }) {
           <div
             className="category-card"
             key={index}
-            onClick={() => onCategoryClick(item.search)}
+            onClick={() =>
+              navigate(`/search?query=${encodeURIComponent(item.search)}`)
+            }
           >
             <img src={item.image} alt={item.name} />
             <h3>{item.name}</h3>

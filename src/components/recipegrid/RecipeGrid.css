@@ -52,3 +52,23 @@
 }
 
 }
+
+.no-results{
+    max-width:600px;
+    margin:70px auto;
+    text-align:center;
+    padding:40px;
+    border:1px solid #eee;
+    border-radius:20px;
+    background:#fff;
+}
+
+.no-results h3{
+    color:#ff6b35;
+    margin-bottom:15px;
+}
+
+.no-results p{
+    color:#666;
+    line-height:1.7;
+}
