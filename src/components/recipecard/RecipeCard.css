@@ -1,5 +1,6 @@
 .recipe-card {
-  width: 280px;
+  width: 100%;
+  max-width: 280px;
   background: #FFF8F0;
   border-radius: 20px;
   overflow: hidden;
@@ -16,6 +17,7 @@
   width: 100%;
   height: 190px;
   object-fit: cover;
+  display: block;
 }
 
 .recipe-content {
@@ -39,6 +41,7 @@
 .recipe-content p {
   color: #666;
   margin-bottom: 18px;
+  line-height: 1.6;
 }
 
 .recipe-content button {
@@ -50,7 +53,7 @@
   color: white;
   font-size: 1rem;
   cursor: pointer;
-  transition: 0.3s;
+  transition: .3s;
 }
 
 .recipe-content button:hover {
@@ -58,46 +61,189 @@
 }
 
 .recipe-meta {
-    display: flex;
-    gap: 15px;
-    margin-bottom: 18px;
+  display: flex;
+  gap: 15px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
 }
 
 .meta-item {
-    color: #fff3eb;
-    background: #ff6b35;
-    padding: 6px 14px;
-    border-radius: 20px;
-    font-size: 14px;
-    font-weight: 600;
+  color: #fff3eb;
+  background: #ff6b35;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
 }
+
+/* ==========================
+   Tablet
+========================== */
+
+@media (max-width:992px){
+
+.recipe-card{
+
+max-width:320px;
+
+}
+
+.recipe-card img{
+
+height:210px;
+
+}
+
+}
+
+/* ==========================
+   Mobile
+========================== */
+
 @media (max-width:768px){
 
 .recipe-card{
-    width:100%;
+
+width:100%;
+max-width:350px;
+
 }
 
-.recipe-image img{
-    height:220px;
-    object-fit:cover;
+.recipe-card img{
+
+height:220px;
+
 }
 
 .recipe-content{
-    padding:20px;
+
+padding:18px;
+
 }
 
 .recipe-content h3{
-    font-size:1.5rem;
+
+font-size:1.3rem;
+
 }
 
 .recipe-meta{
-    justify-content:center;
-    gap:15px;
-    flex-wrap:wrap;
+
+justify-content:center;
+gap:12px;
+
 }
 
-.recipe-btn{
-    width:100%;
+.meta-item{
+
+font-size:13px;
+
 }
 
+}
+
+/* ==========================
+   Small Phones
+========================== */
+
+@media (max-width:480px){
+
+.recipe-card{
+
+max-width:300px;
+
+}
+
+.recipe-card img{
+
+height:180px;
+
+}
+
+.recipe-content{
+
+padding:16px;
+
+}
+
+.recipe-content h3{
+
+font-size:1.15rem;
+
+}
+
+.recipe-content button{
+
+font-size:15px;
+
+padding:11px;
+
+}
+
+.meta-item{
+
+padding:5px 12px;
+font-size:12px;
+
+}
+
+}
+
+/* ---------- Recipe Image ---------- */
+
+.recipe-image {
+  position: relative;
+  overflow: hidden;
+}
+
+/* ---------- Favorite Button ---------- */
+
+.favorite-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #666;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+
+.favorite-btn:hover {
+  background: #ff6b35;
+  color: white;
+  transform: scale(1.1);
+}
+
+/* ---------- Better Meta Items ---------- */
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ---------- Recipe Title ---------- */
+
+.recipe-content h3 {
+  transition: 0.3s;
+}
+
+.recipe-card:hover .recipe-content h3 {
+  color: #ff6b35;
+}
+.favorite-btn.active {
+  background: white;
+}
+
+.favorite-btn.active svg {
+  fill: #ff6b35;
+  color: #ff6b35;
 }

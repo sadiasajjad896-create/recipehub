@@ -1,0 +1,208 @@
+/* ===========================
+   Favorites Page
+=========================== */
+
+.favorites-page {
+  min-height: 100vh;
+
+  background-image: url("../assets/images/fav.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  padding: 120px 20px 60px;
+}
+
+.favorites-container {
+  width: 90%;
+  max-width: 1300px;
+  margin: auto;
+
+  background: rgba(255, 255, 255, 0.88);
+
+  padding: 35px;
+  border-radius: 25px;
+
+  box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+
+.favorites-container h1 {
+  text-align: center;
+  font-size: 2.7rem;
+  color: #222;
+  margin-bottom: 10px;
+}
+
+.favorites-subtitle {
+  text-align: center;
+  color: #666;
+  font-size: 1.05rem;
+  margin-bottom: 50px;
+}
+
+/* ===========================
+   Grid
+=========================== */
+
+.favorites-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 35px;
+  justify-items: center;
+
+  min-height: 280px;
+
+  padding: 35px;
+
+  border: 2px dashed #ff6b35;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.75);
+}
+
+.favorites-grid p {
+  color: #777;
+  font-size: 1.1rem;
+}
+
+/* ===========================
+   Favorite Card
+=========================== */
+
+.favorite-card {
+  width: 100%;
+  max-width: 280px;
+
+  background: #fff8f0;
+  border-radius: 18px;
+  overflow: hidden;
+
+  cursor: pointer;
+
+  transition: 0.3s ease;
+
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.favorite-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 18px 35px rgba(0, 0, 0, 0.15);
+}
+
+.favorite-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+/* ===========================
+   Card Content
+=========================== */
+
+.favorite-content {
+  padding: 18px;
+}
+
+.favorite-content h3 {
+  color: #222;
+  font-size: 1.3rem;
+  margin-bottom: 15px;
+}
+
+/* ===========================
+   Button
+=========================== */
+
+.view-btn {
+  width: 100%;
+  border: none;
+  padding: 12px;
+  border-radius: 10px;
+
+  background: #ff6b35;
+  color: white;
+
+  font-weight: 600;
+  font-size: 15px;
+
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.view-btn:hover {
+  background: #e85d28;
+}
+
+/* ===========================
+   Tablet
+=========================== */
+
+@media (max-width: 992px) {
+  .favorites-grid {
+    gap: 25px;
+    padding: 25px;
+  }
+
+  .favorites-container h1 {
+    font-size: 2.3rem;
+  }
+}
+
+/* ===========================
+   Mobile
+=========================== */
+
+@media (max-width: 768px) {
+  .favorites-page {
+    padding: 100px 15px 50px;
+  }
+
+  .favorites-container h1 {
+    font-size: 2rem;
+  }
+
+  .favorites-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 20px;
+  }
+
+  .favorite-card {
+    max-width: 330px;
+  }
+
+  .favorite-card img {
+    height: 200px;
+  }
+}
+
+/* ===========================
+   Small Phones
+=========================== */
+
+@media (max-width: 480px) {
+  .favorites-container h1 {
+    font-size: 1.8rem;
+  }
+
+  .favorites-subtitle {
+    font-size: 0.95rem;
+  }
+
+  .favorite-card {
+    max-width: 100%;
+  }
+
+  .favorite-card img {
+    height: 180px;
+  }
+
+  .favorite-content h3 {
+    font-size: 1.15rem;
+  }
+
+  .view-btn {
+    font-size: 14px;
+    padding: 11px;
+  }
+}

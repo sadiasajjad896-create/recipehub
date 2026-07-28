@@ -5,7 +5,7 @@
 }
 
 .recipe-grid h2 {
-  font-size: 2.7rem;
+  font-size: clamp(2rem, 4vw, 2.7rem);
   color: #222;
   margin-bottom: 60px;
 }
@@ -33,42 +33,151 @@
   background: #e85d28;
 }
 
-@media (max-width:768px){
+/* ==========================
+   Tablet
+========================== */
 
-.recipe-container{
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    gap:25px;
+@media (max-width:992px){
+
+.recipe-grid{
+
+padding:70px 6%;
+
 }
 
-.recipe-card{
-    width:90%;
-    max-width:350px;
+.recipe-container{
+
+gap:25px;
+
+}
+
+}
+
+/* ==========================
+   Mobile
+========================== */
+
+@media (max-width:768px){
+
+.recipe-grid{
+
+padding:60px 5%;
+
+}
+
+.recipe-grid h2{
+
+margin-bottom:35px;
+
+}
+
+.recipe-container{
+
+flex-direction:column;
+align-items:center;
+gap:25px;
+
 }
 
 .view-all-btn{
-    width:80%;
+
+width:100%;
+max-width:300px;
+
 }
 
 }
+
+/* ==========================
+   Small Phones
+========================== */
+
+@media (max-width:480px){
+
+.recipe-grid{
+
+padding:45px 5%;
+
+}
+
+.recipe-grid h2{
+
+margin-bottom:25px;
+
+}
+
+.view-all-btn{
+
+font-size:15px;
+padding:14px;
+
+}
+
+}
+
+/* ==========================
+   No Results
+========================== */
 
 .no-results{
-    max-width:600px;
-    margin:70px auto;
-    text-align:center;
-    padding:40px;
-    border:1px solid #eee;
-    border-radius:20px;
-    background:#fff;
+
+max-width:600px;
+margin:70px auto;
+text-align:center;
+padding:40px;
+border:1px solid #eee;
+border-radius:20px;
+background:#fff;
+
 }
 
 .no-results h3{
-    color:#ff6b35;
-    margin-bottom:15px;
+
+color:#ff6b35;
+margin-bottom:15px;
+
 }
 
 .no-results p{
-    color:#666;
-    line-height:1.7;
+
+color:#666;
+line-height:1.7;
+
+}
+
+/* ==========================
+   No Results Mobile
+========================== */
+
+@media (max-width:768px){
+
+.no-results{
+
+padding:25px;
+margin:40px auto;
+
+}
+
+}
+
+@media (max-width:480px){
+
+.no-results{
+
+padding:20px;
+
+}
+
+.no-results h3{
+
+font-size:1.3rem;
+
+}
+
+.no-results p{
+
+font-size:.95rem;
+
+}
+
 }

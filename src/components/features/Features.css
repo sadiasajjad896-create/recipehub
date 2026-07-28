@@ -1,21 +1,20 @@
 .features {
   padding: 90px 8%;
-   /* background: linear-gradient(135deg, #fffaf5, #fff3e6); */
-    background: #fff3e6;
+  background: #fff3e6;
   text-align: center;
 }
 
 .features h2 {
-  font-size: 2.7rem;
-   color: #222;
-  /* color: #ff6b35; */
+  font-size: clamp(2rem, 4vw, 2.7rem);
+  color: #222;
   margin-bottom: 15px;
 }
 
 .features-subtitle {
   color: #666;
-  font-size: 18px;
+  font-size: clamp(1rem, 2vw, 18px);
   margin-bottom: 60px;
+  line-height: 1.6;
 }
 
 .features-container {
@@ -45,8 +44,7 @@
 }
 
 .feature-card h3 {
-  /* color: #222; */
-  color: #ff6b35; 
+  color: #ff6b35;
   margin-bottom: 15px;
 }
 
@@ -55,16 +53,108 @@
   line-height: 1.7;
 }
 
-@media(max-width:768px){
+/* ==========================
+   Tablet
+========================== */
+
+@media (max-width:992px){
+
+.features{
+
+padding:70px 6%;
+
+}
 
 .features-container{
-    display:flex;
-    flex-direction:column;
-    gap:25px;
+
+gap:25px;
+
 }
 
 .feature-card{
-    width:100%;
+
+width:300px;
+
+}
+
+}
+
+/* ==========================
+   Mobile
+========================== */
+
+@media (max-width:768px){
+
+.features{
+
+padding:60px 5%;
+
+}
+
+.features-subtitle{
+
+margin-bottom:35px;
+
+}
+
+.features-container{
+
+flex-direction:column;
+align-items:center;
+gap:25px;
+
+}
+
+.feature-card{
+
+width:100%;
+max-width:350px;
+padding:30px;
+
+}
+
+.feature-icon{
+
+font-size:2.7rem;
+
+}
+
+}
+
+/* ==========================
+   Small Phones
+========================== */
+
+@media (max-width:480px){
+
+.features{
+
+padding:45px 5%;
+
+}
+
+.feature-card{
+
+padding:25px;
+
+}
+
+.feature-icon{
+
+font-size:2.3rem;
+
+}
+
+.feature-card h3{
+
+font-size:1.2rem;
+
+}
+
+.feature-card p{
+
+font-size:.95rem;
+
 }
 
 }

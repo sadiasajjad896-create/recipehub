@@ -367,23 +367,106 @@
 
 /* ---------- Responsive (mobile) ---------- */
 
-@media (max-width: 480px) {
-  .rh-chatbot {
-    right: 16px;
-    bottom: 16px;
-  }
+/* ==========================
+   Tablet
+========================== */
 
-  .rh-chatbot__panel {
-    width: calc(100vw - 24px);
-    height: calc(100vh - 120px);
-    max-height: none;
-    border-radius: var(--rh-radius-lg) var(--rh-radius-lg) 14px 14px;
-  }
+@media (max-width:768px){
 
-  .rh-chatbot__fab {
-    width: 56px;
-    height: 56px;
-  }
+.rh-chatbot{
+
+right:14px;
+bottom:14px;
+
+}
+
+.rh-chatbot__panel{
+
+width:min(95vw,380px);
+height:70vh;
+max-height:600px;
+
+}
+
+.rh-chatbot__bubble{
+
+max-width:85%;
+
+}
+
+}
+
+/* ==========================
+   Small Phones
+========================== */
+
+@media (max-width:480px){
+
+.rh-chatbot{
+
+right:10px;
+bottom:10px;
+
+}
+
+.rh-chatbot__panel{
+
+width:calc(100vw - 20px);
+height:75vh;
+border-radius:18px;
+
+}
+
+.rh-chatbot__fab{
+
+width:54px;
+height:54px;
+
+}
+
+.rh-chatbot__messages{
+
+padding:12px;
+
+}
+
+.rh-chatbot__input-row{
+
+padding:10px;
+
+}
+
+.rh-chatbot__input{
+
+font-size:15px;
+padding:10px 14px;
+
+}
+
+.rh-chatbot__send{
+
+width:38px;
+height:38px;
+
+}
+
+.rh-chatbot__bubble{
+
+font-size:13px;
+
+}
+
+}
+
+/* ==========================
+   Expanded Chat
+========================== */
+
+.rh-chatbot__panel--expanded{
+
+width:min(900px,95vw);
+height:min(750px,90vh);
+
 }
 
 /* ---------- Reduced motion ---------- */

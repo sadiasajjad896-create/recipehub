@@ -1,0 +1,209 @@
+.contact {
+  padding: 80px 8%;
+  background: #fff7eb;
+}
+
+.contact-container {
+  max-width: 800px;
+  margin: auto;
+}
+
+.contact-heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.contact-heading h2 {
+  font-size: clamp(2rem, 4vw, 2.7rem);
+  color: #222;
+  margin-bottom: 10px;
+}
+
+.contact-heading p {
+  color: #666;
+  font-size: clamp(1rem, 2vw, 1.1rem);
+  line-height: 1.6;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.input-group {
+  display: flex;
+  gap: 20px;
+}
+
+.input-group input {
+  flex: 1;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 16px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  font-size: 1rem;
+  outline: none;
+  transition: .3s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: #ff7a00;
+  box-shadow: 0 0 0 3px rgba(255,122,0,.15);
+}
+
+.contact-form textarea {
+  resize: vertical;
+  min-height: 180px;
+}
+
+.contact-form button {
+  align-self: center;
+  background: #ff7a00;
+  color: white;
+  border: none;
+  padding: 15px 40px;
+  border-radius: 50px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: .3s;
+}
+
+.contact-form button:hover {
+  background: #e56700;
+  transform: translateY(-2px);
+}
+
+/* ==========================
+   Tablet
+========================== */
+
+@media (max-width:992px){
+
+.contact{
+
+padding:70px 6%;
+
+}
+
+}
+
+/* ==========================
+   Mobile
+========================== */
+
+@media (max-width:768px){
+
+.contact{
+
+padding:60px 5%;
+
+}
+
+.contact-heading{
+
+margin-bottom:30px;
+
+}
+
+.input-group{
+
+flex-direction:column;
+gap:16px;
+
+}
+
+.contact-form{
+
+gap:16px;
+
+}
+
+.contact-form input,
+.contact-form textarea{
+
+padding:15px;
+
+}
+
+.contact-form button{
+
+width:100%;
+max-width:300px;
+
+}
+
+}
+
+/* ==========================
+   Small Phones
+========================== */
+
+@media (max-width:480px){
+
+.contact{
+
+padding:45px 5%;
+
+}
+
+.contact-heading h2{
+
+margin-bottom:8px;
+
+}
+
+.contact-form textarea{
+
+min-height:160px;
+
+}
+
+.contact-form button{
+
+padding:14px;
+font-size:15px;
+
+}
+
+}
+
+.success-message{
+    background:#d4edda;
+    color:#155724;
+    border:1px solid #c3e6cb;
+    padding:16px;
+    border-radius:12px;
+    margin-bottom:20px;
+    text-align:center;
+    font-weight:600;
+    animation:fadeIn .3s ease;
+}
+
+.error-message{
+    background:#fde2e2;
+    color:#b00020;
+    border:1px solid #f5b5b5;
+    padding:16px;
+    border-radius:12px;
+    margin-bottom:20px;
+    text-align:center;
+    font-weight:600;
+    animation:fadeIn .3s ease;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(-8px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}

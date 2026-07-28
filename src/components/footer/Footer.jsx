@@ -1,4 +1,5 @@
 import "./Footer.css";
+import { Link } from "react-router-dom";
 
 function Footer() {
   return (
@@ -25,9 +26,17 @@ function Footer() {
 
         <div className="footer-contact">
           <h3>Contact</h3>
+          <Link to="/contact">
+    support@recipehub.com
+</Link>
+        
 
-          <p>support@recipehub.com</p>
-          <p>+92 300 1234567</p>
+          <a
+          href="tel:+923001234567"
+          className="footer-contact-link"
+           >
+          +92 300 1234567
+          </a>
         </div>
 
       </div>

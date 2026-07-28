@@ -57,7 +57,9 @@ function Categories() {
             className="category-card"
             key={index}
             onClick={() =>
-              navigate(`/search?query=${encodeURIComponent(item.search)}`)
+              navigate(
+                `/search?query=${encodeURIComponent(item.search)}&type=category`
+              )
             }
           >
             <img src={item.image} alt={item.name} />

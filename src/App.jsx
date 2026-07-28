@@ -1,3 +1,6 @@
+import Signup from "./pages/Signup";
+import Login from "./pages/Login";
+
 import { useEffect, useState } from "react";
 import { Routes, Route } from "react-router-dom";
 
@@ -9,9 +12,11 @@ import RecipeGrid from "./components/recipegrid/RecipeGrid";
 import Features from "./components/features/Features";
 import Footer from "./components/footer/Footer";
 import ChatBot from "./components/chatbot/chatbot";
-
+import ContactPage from "./pages/ContactPage";
 import RecipeDetails from "./pages/RecipeDetails";
 import SearchResults from "./pages/SearchResults";
+import Favorites from "./pages/Favorites";
+import FoodGamePage from "./pages/FoodGamePage";
 
 import { getFeaturedRecipes } from "./services/recipeService";
 
@@ -50,6 +55,7 @@ function App() {
             title="Featured Recipes"
             />
            <Features />
+            
             <Footer />
             <ChatBot />
           </>
@@ -65,6 +71,12 @@ function App() {
         path="/recipe/:id"
         element={<RecipeDetails />}
       />
+      <Route path="/contact" element={<ContactPage />} />
+      <Route path="/favorites" element={<Favorites />} />
+      <Route path="/food-game" element={<FoodGamePage />} />
+
+      <Route path="/signup" element={<Signup />} />
+      <Route path="/login" element={<Login />} />
     </Routes>
   );
 }

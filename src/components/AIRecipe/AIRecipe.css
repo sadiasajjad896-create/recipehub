@@ -23,6 +23,8 @@
 
 .ai-content {
   line-height: 1.8;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 .ai-content h1,
@@ -34,4 +36,114 @@
 .ai-content ul,
 .ai-content ol {
   margin-left: 20px;
+}
+
+/* ==========================
+   Tablet
+========================== */
+
+@media (max-width:992px){
+
+.ai-recipe{
+
+padding:18px;
+
+}
+
+}
+
+/* ==========================
+   Mobile
+========================== */
+
+@media (max-width:768px){
+
+.ai-recipe{
+
+padding:15px;
+margin:25px auto;
+
+}
+
+.ai-recipe-container{
+
+padding:22px;
+
+}
+
+.ai-badge{
+
+font-size:14px;
+
+}
+
+.ai-content{
+
+font-size:15px;
+line-height:1.7;
+
+}
+
+.ai-content h1{
+
+font-size:1.8rem;
+
+}
+
+.ai-content h2{
+
+font-size:1.5rem;
+
+}
+
+.ai-content h3{
+
+font-size:1.3rem;
+
+}
+
+}
+
+/* ==========================
+   Small Phones
+========================== */
+
+@media (max-width:480px){
+
+.ai-recipe{
+
+padding:12px;
+
+}
+
+.ai-recipe-container{
+
+padding:18px;
+
+}
+
+.ai-content{
+
+font-size:14px;
+
+}
+
+.ai-content h1{
+
+font-size:1.5rem;
+
+}
+
+.ai-content h2{
+
+font-size:1.3rem;
+
+}
+
+.ai-content h3{
+
+font-size:1.15rem;
+
+}
+
 }

@@ -1,0 +1,360 @@
+/* ===== Page wrapper ===== */
+.rh-auth-signup-page {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  padding: 40px 20px;
+  background: #fbe4d3;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  box-sizing: border-box;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* ===== Card ===== */
+.rh-auth-signup-card {
+  width: 100%;
+  max-width: 1300px;
+  min-height: 640px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.18);
+  background: #fff;
+}
+
+/* ===== Brand ===== */
+.rh-auth-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.rh-auth-brand-text,
+.rh-auth-brand-text-dark {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
+}
+
+.rh-auth-brand-text-dark {
+  color: #1a1a1a;
+}
+
+.rh-auth-brand-icon,
+.rh-auth-brand-icon-dark {
+  color: #fff;
+}
+
+.rh-auth-brand-icon-dark {
+  color: #1a1a1a;
+}
+
+.rh-auth-brand-accent {
+  color: #ea6a2f;
+}
+
+/* ===== LEFT PANEL ===== */
+.rh-auth-signup-left {
+  position: relative;
+  background-size: cover;
+  background-position: top center;
+  background-repeat: no-repeat;
+  display: flex;
+}
+
+.rh-auth-signup-left-overlay {
+  width: 100%;
+  height: 100%;
+  padding: 44px 48px;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.25) 0%,
+    rgba(0, 0, 0, 0.35) 30%,
+    rgba(0, 0, 0, 0.75) 58%,
+    rgba(0, 0, 0, 0.92) 100%
+  );
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.rh-auth-left-content {
+  margin-top: auto;
+}
+
+.rh-auth-left-heading {
+  color: #fff;
+  font-size: 3rem;
+  line-height: 1.1;
+  font-weight: 800;
+  margin: 24px 0 0 0;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.rh-auth-left-divider {
+  width: 60px;
+  height: 4px;
+  background: #ea6a2f;
+  border-radius: 4px;
+  margin: 22px 0;
+}
+
+.rh-auth-left-description {
+  color: #e8e8e8;
+  font-size: 1rem;
+  line-height: 1.6;
+  max-width: 380px;
+  margin-bottom: 28px;
+}
+
+.rh-auth-left-features {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.rh-auth-left-features li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #fff;
+  font-size: 0.98rem;
+  font-weight: 500;
+}
+
+.rh-auth-feature-icon {
+  color: #ea6a2f;
+  flex-shrink: 0;
+}
+
+/* ===== RIGHT PANEL ===== */
+.rh-auth-signup-right {
+  padding: 48px 64px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: #fff;
+}
+
+.rh-auth-signup-title {
+  font-size: 2.1rem;
+  font-weight: 800;
+  color: #1a1a1a;
+  margin: 28px 0 6px 0;
+}
+
+.rh-auth-signup-subtitle {
+  color: #777;
+  font-size: 0.98rem;
+  margin-bottom: 26px;
+}
+
+/* ===== Form ===== */
+.rh-auth-signup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.rh-auth-input-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.rh-auth-input-icon {
+  position: absolute;
+  left: 16px;
+  color: #999;
+  pointer-events: none;
+}
+
+.rh-auth-input-group input {
+  width: 100%;
+  padding: 14px 16px 14px 46px;
+  border: 1.5px solid #e3e3e3;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  background: #fff;
+  color: #1a1a1a;
+}
+
+.rh-auth-input-group input::placeholder {
+  color: #a3a3a3;
+}
+
+.rh-auth-input-group input:focus {
+  border-color: #ea6a2f;
+  box-shadow: 0 0 0 3px rgba(234, 106, 47, 0.12);
+}
+
+.rh-auth-toggle-password {
+  position: absolute;
+  right: 14px;
+  background: none;
+  border: none;
+  color: #999;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 0;
+}
+
+.rh-auth-toggle-password:hover {
+  color: #555;
+}
+
+/* ===== Terms row ===== */
+.rh-auth-terms-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.88rem;
+  color: #555;
+  cursor: pointer;
+  margin-top: 2px;
+}
+
+.rh-auth-terms-row input[type="checkbox"] {
+  margin-top: 3px;
+  accent-color: #ea6a2f;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.rh-auth-terms-row a {
+  color: #ea6a2f;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.rh-auth-terms-row a:hover {
+  text-decoration: underline;
+}
+
+/* ===== Buttons / links ===== */
+.rh-auth-create-account-btn {
+  margin-top: 6px;
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #f0742e, #ea5a1f);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: 0 10px 20px rgba(234, 90, 31, 0.25);
+}
+
+.rh-auth-create-account-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 24px rgba(234, 90, 31, 0.32);
+}
+
+.rh-auth-create-account-btn:active {
+  transform: translateY(0);
+}
+
+.rh-auth-login-row {
+  text-align: center;
+  font-size: 0.92rem;
+  color: #555;
+  margin-top: 4px;
+}
+
+.rh-auth-login-row a {
+  color: #ea6a2f;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.rh-auth-login-row a:hover {
+  text-decoration: underline;
+}
+
+/* ===== Trust badges ===== */
+.rh-auth-trust-badges {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  justify-content: center;
+  color: #6b6b6b;
+  font-size: 0.9rem;
+}
+
+.rh-auth-trust-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rh-auth-heart-icon {
+  color: #ea6a2f;
+  fill: #ea6a2f;
+}
+
+.rh-auth-trust-sep {
+  color: #d8c3b3;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 960px) {
+  .rh-auth-signup-card {
+    grid-template-columns: 1fr;
+  }
+
+  .rh-auth-signup-left {
+    min-height: 420px;
+  }
+
+  .rh-auth-signup-right {
+    padding: 40px 32px;
+  }
+
+  .rh-auth-left-heading {
+    font-size: 2.4rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .rh-auth-signup-right {
+    padding: 32px 20px;
+  }
+
+  .rh-auth-signup-left-overlay {
+    padding: 32px 24px;
+  }
+
+  .rh-auth-left-heading {
+    font-size: 2rem;
+  }
+}
+.rh-auth-message {
+  margin: 15px 0;
+  padding: 10px 15px;
+  border-radius: 8px;
+  background: #fff4e8;
+  color: #e67e22;
+  font-size: 14px;
+  text-align: center;
+  font-weight: 600;
+}

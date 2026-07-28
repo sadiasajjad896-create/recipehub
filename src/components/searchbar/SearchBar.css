@@ -1,7 +1,6 @@
 .search-section {
-  padding: 80px 10%;
-  /* background: #fff;  #ffe9c7;*/
-     background: #FFF8F0;
+  padding: 80px 8%;
+  background: #FFF8F0;
 }
 
 .search-container {
@@ -11,35 +10,40 @@
 }
 
 .search-container h2 {
-  font-size: 42px;
+  font-size: clamp(2rem, 4vw, 2.7rem);
   color: #222;
   margin-bottom: 15px;
 }
 
 .search-container p {
   color: #666;
-  font-size: 18px;
+  font-size: clamp(1rem, 2vw, 1.1rem);
   margin-bottom: 40px;
+  line-height: 1.6;
 }
+
+/* Search Box */
 
 .search-box {
   display: flex;
-  justify-content: center;
   align-items: center;
   gap: 15px;
   background: white;
   padding: 15px;
   border-radius: 18px;
-  box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
 }
 
 .search-box input {
   flex: 1;
+  min-width: 0;
   padding: 18px;
   font-size: 17px;
   border: 2px solid #ff6b35;
+  border-radius: 12px;
   outline: none;
 }
+
 .search-box input:focus {
   border-color: #ff6b35;
   box-shadow: 0 0 0 4px rgba(255, 107, 53, 0.15);
@@ -53,6 +57,7 @@
   border-radius: 12px;
   cursor: pointer;
   font-size: 16px;
+  white-space: nowrap;
   transition: 0.3s;
 }
 
@@ -60,12 +65,14 @@
   background: #e85d28;
 }
 
+/* Popular Tags */
+
 .popular-tags {
   margin-top: 30px;
   display: flex;
   justify-content: center;
-  gap: 15px;
   flex-wrap: wrap;
+  gap: 15px;
 }
 
 .popular-tags span {
@@ -82,41 +89,98 @@
   background: #ff6b35;
   color: white;
 }
-@media (max-width:768px){
 
-.search-section{
-    padding:60px 5%;
-}
+/* ==========================
+   Tablet
+========================== */
 
-.search-container h2{
-    font-size:2rem;
-}
+@media (max-width: 992px) {
 
-.search-container p{
-    font-size:1rem;
-    margin-bottom:25px;
-}
+  .search-section {
+    padding: 70px 6%;
+  }
 
-.search-box{
-    flex-direction:column;
-    gap:15px;
-}
-
-.search-box input{
-    width:100%;
-    padding:16px;
+  .search-box {
+    padding: 14px;
+  }
 
 }
 
-.search-box button{
-    width:100%;
-    padding:16px;
+/* ==========================
+   Mobile
+========================== */
+
+@media (max-width: 768px) {
+
+  .search-section {
+    padding: 60px 5%;
+  }
+
+  .search-container p {
+    margin-bottom: 30px;
+  }
+
+  .search-box {
+    flex-direction: column;
+    padding: 20px;
+  }
+
+  .search-box input,
+  .search-box button {
+    width: 100%;
+  }
+
+  .search-box input {
+    padding: 16px;
+    font-size: 16px;
+  }
+
+  .search-box button {
+    padding: 16px;
+  }
+
+  .popular-tags {
+    gap: 10px;
+  }
+
+  .popular-tags span {
+    font-size: 14px;
+    padding: 9px 16px;
+  }
+
 }
 
-.popular-tags{
-    justify-content:center;
-    flex-wrap:wrap;
-    gap:10px;
-}
+/* ==========================
+   Small Phones
+========================== */
+
+@media (max-width: 480px) {
+
+  .search-section {
+    padding: 45px 5%;
+  }
+
+  .search-box {
+    padding: 15px;
+  }
+
+  .search-box input {
+    font-size: 15px;
+    padding: 14px;
+  }
+
+  .search-box button {
+    font-size: 15px;
+    padding: 14px;
+  }
+
+  .popular-tags {
+    gap: 8px;
+  }
+
+  .popular-tags span {
+    font-size: 13px;
+    padding: 8px 14px;
+  }
 
 }

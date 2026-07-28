@@ -5,7 +5,7 @@
 }
 
 .search-results h1 {
-  font-size: 2rem;
+  font-size: clamp(2rem, 4vw, 2.5rem);
   margin-bottom: 10px;
   color: #222;
 }
@@ -14,6 +14,7 @@
   color: #666;
   margin-bottom: 35px;
   font-size: 1rem;
+  line-height: 1.6;
 }
 
 .back-home {
@@ -22,81 +23,180 @@
   text-decoration: none;
   color: #ff7a00;
   font-weight: 600;
-  transition: 0.3s;
+  transition: .3s;
 }
 
 .back-home:hover {
   color: #e86c00;
 }
 
-.ai-loading{
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    min-height:70vh;
-    padding:40px;
+/* ================= AI Loading ================= */
+
+.ai-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 70vh;
+  padding: 40px 20px;
+}
+
+.ai-loading-card {
+  background: white;
+  border-radius: 20px;
+  padding: 40px;
+  width: 100%;
+  max-width: 650px;
+  text-align: center;
+  box-shadow: 0 15px 35px rgba(0,0,0,.08);
+}
+
+.ai-loading-icon {
+  font-size: 60px;
+  margin-bottom: 15px;
+}
+
+.ai-loading-card h2 {
+  color: #ff7b00;
+  margin-bottom: 15px;
+}
+
+.ai-loading-card p {
+  color: #555;
+  line-height: 1.7;
+  margin-bottom: 10px;
+}
+
+.loader {
+  width: 45px;
+  height: 45px;
+  border: 5px solid #eee;
+  border-top: 5px solid #ff7b00;
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+  margin: 30px auto 0;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ================= Error ================= */
+
+.search-error {
+  max-width: 700px;
+  margin: 80px auto;
+  padding: 35px;
+  background: white;
+  border-radius: 18px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,.08);
+}
+
+.search-error h2 {
+  color: #ff7b00;
+  margin-bottom: 15px;
+}
+
+.search-error p {
+  color: #555;
+  line-height: 1.8;
+}
+
+/* ================= Tablet ================= */
+
+@media (max-width:992px){
+
+.search-results{
+
+padding:100px 20px 50px;
+
 }
 
 .ai-loading-card{
-    background:#fff;
-    border-radius:20px;
-    padding:40px;
-    max-width:650px;
-    text-align:center;
-    box-shadow:0 15px 35px rgba(0,0,0,.08);
+
+padding:35px;
+
+}
+
+}
+
+/* ================= Mobile ================= */
+
+@media (max-width:768px){
+
+.search-results{
+
+padding:90px 15px 40px;
+
+}
+
+.search-results h1{
+
+font-size:2rem;
+
+}
+
+.ai-loading-card{
+
+padding:25px;
+
 }
 
 .ai-loading-icon{
-    font-size:60px;
-    margin-bottom:15px;
-}
 
-.ai-loading-card h2{
-    color:#ff7b00;
-    margin-bottom:15px;
-}
+font-size:48px;
 
-.ai-loading-card p{
-    color:#555;
-    margin-bottom:10px;
-    line-height:1.7;
-}
-
-.loader{
-    width:45px;
-    height:45px;
-    border:5px solid #eee;
-    border-top:5px solid #ff7b00;
-    border-radius:50%;
-    animation:spin .8s linear infinite;
-    margin:30px auto 0;
-}
-
-@keyframes spin{
-    from{
-        transform:rotate(0deg);
-    }
-    to{
-        transform:rotate(360deg);
-    }
 }
 
 .search-error{
-    max-width:700px;
-    margin:80px auto;
-    padding:35px;
-    background:#fff;
-    border-radius:18px;
-    text-align:center;
-    box-shadow:0 10px 30px rgba(0,0,0,.08);
+
+margin:40px auto;
+padding:25px;
+
+}
+
+}
+
+/* ================= Small Phones ================= */
+
+@media (max-width:480px){
+
+.search-results{
+
+padding:80px 12px 30px;
+
+}
+
+.ai-loading-card{
+
+padding:20px;
+
+}
+
+.ai-loading-card h2{
+
+font-size:1.4rem;
+
+}
+
+.ai-loading-card p{
+
+font-size:.95rem;
+
+}
+
+.search-error{
+
+padding:20px;
+
 }
 
 .search-error h2{
-    color:#ff7b00;
-    margin-bottom:15px;
+
+font-size:1.4rem;
+
 }
 
-.search-error p{
-    color:#555;
-    line-height:1.8;
 }

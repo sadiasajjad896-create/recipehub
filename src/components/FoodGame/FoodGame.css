@@ -1,0 +1,158 @@
+.food-game-page {
+  min-height: 100vh;
+  background-image: url("../../assets/images/game.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 40px 20px;
+}
+.food-game {
+  width: 90%;
+  max-width: 520px;
+  margin: 50px auto;
+  padding: 30px;
+  text-align: center;
+  background: #fff7f0;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.food-game h1 {
+  color: #ff6b35;
+  font-size: 32px;
+  margin-bottom: 20px;
+}
+
+.food-game p {
+  font-size: 18px;
+  color: #555;
+}
+
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin: 25px 0;
+}
+
+
+.options button {
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  background: #ff6b35;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+
+.options button:hover {
+  transform: translateY(-3px);
+  background: #e85a28;
+}
+
+
+.food-game h3 {
+  margin-top: 20px;
+  font-size: 20px;
+}
+
+
+/* Tablet */
+@media (max-width: 768px) {
+
+  .food-game {
+    margin: 35px auto;
+    padding: 25px;
+  }
+
+
+  .food-game h1 {
+    font-size: 28px;
+  }
+
+
+  .options {
+    gap: 12px;
+  }
+
+
+  .options button {
+    font-size: 15px;
+    padding: 12px;
+  }
+
+}
+
+
+/* Mobile */
+@media (max-width: 480px) {
+
+  .food-game {
+    width: 92%;
+    padding: 20px;
+    border-radius: 16px;
+  }
+
+
+  .food-game h1 {
+    font-size: 24px;
+  }
+
+
+  .food-game p {
+    font-size: 16px;
+  }
+
+
+  .options {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+
+  .options button {
+    width: 100%;
+    padding: 13px;
+    font-size: 15px;
+  }
+
+
+  .food-game h3 {
+    font-size: 18px;
+  }
+
+}
+.play-again-btn {
+  margin-top: 25px;
+  padding: 12px 35px;
+  background: linear-gradient(135deg, #ff6b35, #ff8c42);
+  color: white;
+  border: none;
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+  box-shadow: 0 8px 20px rgba(255, 107, 53, 0.25);
+}
+
+
+.play-again-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px rgba(255, 107, 53, 0.35);
+}
+
+
+.play-again-btn:active {
+  transform: scale(0.96);
+}

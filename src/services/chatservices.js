@@ -1,4 +1,9 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
+import {
+  askGroq,
+  generateRecipeWithGroq,
+} from "./groqService";
+
 
 const genAI = new GoogleGenerativeAI(import.meta.env.VITE_GEMINI_API_KEY);
 console.log("API Key:", import.meta.env.VITE_GEMINI_API_KEY);
@@ -50,17 +55,25 @@ Use Markdown formatting:
 User:
 ${userMessage}
 `;
-
-  try {
+   try {
     const result = await model.generateContent(prompt);
     return result.response.text();
-  } 
-catch (error) {
-  console.error("Gemini Error:", error);
-  console.error("Message:", error.message);
-  return "Sorry, I couldn't connect to the AI assistant.";
+
+  } catch (error) {
+    console.error("Gemini Error:", error);
+
+    console.log("Switching to Groq...");
+
+    const groqReply = await askGroq(userMessage);
+
+    if (groqReply) {
+      return groqReply;
+    }
+
+    return "⚠️ Our AI assistant is temporarily unavailable. Please try again later.";
+  }
 }
-}
+
 export async function generateRecipe(recipeName) {
   const prompt = `
 You are an expert chef.
@@ -104,8 +117,18 @@ Return only the recipe.
   try {
     const result = await model.generateContent(prompt);
     return result.response.text();
+
   } catch (error) {
-    console.error(error);
+    console.error("Gemini Recipe Error:", error);
+
+    console.log("Switching recipe generation to Groq...");
+
+    const groqRecipe = await generateRecipeWithGroq(recipeName);
+
+    if (groqRecipe) {
+      return groqRecipe;
+    }
+
     return null;
   }
 }

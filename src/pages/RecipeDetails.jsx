@@ -27,62 +27,53 @@ function RecipeDetails() {
   }
 
   return (
-    
-  <div className="recipe-details">
-    <button
-  className="back-btn"
-  onClick={() => navigate("/")}
->
-  ← Back to Home
-</button>
-    <img
-      src={recipe.strMealThumb}
-      alt={recipe.strMeal}
-      className="recipe-banner"
-    />
+    <div className="recipe-details">
 
-    <h1>{recipe.strMeal}</h1>
+      <button
+        className="back-btn"
+        onClick={() => navigate("/")}
+      >
+        ← Back to Home
+      </button>
 
-    <div className="recipe-info">
-      <span>🌍 {recipe.strArea}</span>
-      <span>🍽 {recipe.strCategory}</span>
+      <img
+        src={recipe.image}
+        alt={recipe.title}
+        className="recipe-banner"
+      />
+
+      <h1>{recipe.title}</h1>
+
+      <div className="recipe-info">
+        <span>🌍 {recipe.cuisine}</span>
+        <span>🍽 {recipe.category}</span>
+      </div>
+
+      <h2>Ingredients</h2>
+
+      <p className="instructions">
+        Ingredients information will be added soon.
+      </p>
+
+      <h2>Instructions</h2>
+
+      <p className="instructions">
+        {recipe.instructions}
+      </p>
+
+      {recipe.youtube && (
+        <a
+          href={recipe.youtube}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="youtube-btn"
+        >
+          ▶ Watch Full Recipe on YouTube
+        </a>
+      )}
+
     </div>
-
-    <h2>Ingredients</h2>
-
-    <ul className="ingredients-list">
-      {Array.from({ length: 20 }, (_, i) => {
-        const ingredient = recipe[`strIngredient${i + 1}`];
-        const measure = recipe[`strMeasure${i + 1}`];
-
-        if (!ingredient) return null;
-
-        return (
-          <li key={i}>
-            ✅ {measure} {ingredient}
-          </li>
-        );
-      })}
-    </ul>
-
-    <h2>Instructions</h2>
-
-    <p className="instructions">
-      {recipe.strInstructions}
-    </p>
-    {recipe.strYoutube && (
-  <a
-    href={recipe.strYoutube}
-    target="_blank"
-    rel="noopener noreferrer"
-    className="youtube-btn"
-  >
-    ▶ Watch Full Recipe on YouTube
-  </a>
-)}
-  </div>
-);
-  
+  );
 }
 
 export default RecipeDetails;
